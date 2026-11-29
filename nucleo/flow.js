@@ -35,7 +35,7 @@ export function montarVisaoGeral(estado,empresasPeriodo=estado.empresas,agora=Da
  for(const x of hoje.contatarHoje)add(x.empresa,'Revisar contato de hoje',x.empresa.nome+' · '+x.motivo,'conversao.abrir-conversa');
  if(elegiveis.length)acoes.push({titulo:'Iniciar prospecção',descricao:elegiveis.length+' oportunidade(s) novas para revisar',acao:'prospectar',empresaId:''});
  if(!acoes.length)acoes.push({titulo:'Nova oportunidade',descricao:'Cadastre uma empresa para começar.',acao:'nova-empresa',empresaId:''});
- const contagens=[['Prospecção',['encontrada','verificada']],['Contato',['mensagem','respondeu']],['Negociação',['demonstracao','negociacao','proposta']],['Fechamento',['fechada']]].map(([nome,etapas])=>({nome,quantidade:empresasPeriodo.filter(e=>etapas.includes(e.etapa)).length}));
+ const contagens=[['Prospecção',['encontrada','verificada']],['Contato',['mensagem','respondeu']],['Negociação',['demonstracao','negociacao','proposta']],['Fechamento',['fechada']]].map(([nome,etapas])=>({nome,quantidade:empresasPeriodo.filter(e=>etapas.includes(e.etapa)&&(nome!=='Negociação'||e.situacao==='ativa')).length}));
  const pagamentos=(estado.pagamentos||[]).filter(p=>p.estado==='confirmado'&&!p.revertido);
- return {grupos,destaques,fila:elegiveis,acoes,principal:acoes[0],contagens,recebido:pagamentos.reduce((s,p)=>s+(Number(p.valor)||0),0),negociacoes:empresasPeriodo.filter(e=>e.etapa==='negociacao').length,total:estado.empresas.length,lembretes:(estado.lembretes||[]).filter(l=>!l.concluido).length};
+ return {grupos,destaques,fila:elegiveis,acoes,principal:acoes[0],contagens,recebido:pagamentos.reduce((s,p)=>s+(Number(p.valor)||0),0),negociacoes:empresasPeriodo.filter(e=>e.situacao==='ativa'&&['negociacao','proposta'].includes(e.etapa)).length,total:estado.empresas.length,lembretes:(estado.lembretes||[]).filter(l=>!l.concluido).length};
 }
