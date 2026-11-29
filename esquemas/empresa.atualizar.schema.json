@@ -96,7 +96,8 @@
      "enum": [
       "celulares",
       "odontologia",
-      "automotivo"
+      "automotivo",
+      "floricultura"
      ]
     },
     "cidade": {

@@ -4,7 +4,7 @@ export const TAMANHO_MAX_OPERACAO=60000;
 export const ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
 const DATA=/^\d{4}-\d{2}-\d{2}$/;
 const t=(max=500,o={})=>({tipo:'string',max,...o}),n=(o={})=>({tipo:'inteiro',...o}),b=()=>({tipo:'booleano'}),l=(item,max=30)=>({tipo:'lista',item,max}),e=(vals,o={})=>({tipo:'enum',vals,...o}),d=(o={})=>({tipo:'data',...o}),dh=(o={})=>({tipo:'datahora',...o});
-const NICHOS=['celulares','odontologia','automotivo'];
+const NICHOS=['celulares','odontologia','automotivo','floricultura'];
 const camposEmpresa={nome:t(180),nicho:e(NICHOS),cidade:t(120),estado:t(2,{min:2}),whatsapp:t(30),telefone:t(30),email:t(160),contato:t(120),instagram:t(200),endereco:t(250),site:t(250),statusSite:e(['desconhecido','sem-site','possui','desatualizado']),evidenciaSite:t(400),fonte:t(250),verificadoEm:d(),notas:t(2000),diferenciais:l(t(200),12),servicosOferecidos:l(t(120),20),potencial:t(300),abordagem:t(120),proximaAcao:t(200),retornoEm:dh(),interesse:e(['desconhecido','nenhum','baixo','medio','alto']),contatoDireto:e(['sim','nao','desconhecido']),responsavel:t(120),cro:t(30)};
 const refEmpresa={empresaId:t(80,{opcional:true}),empresaRef:{tipo:'objeto',campos:{nome:t(180),cidade:t(120),whatsapp:t(30),telefone:t(30),email:t(160),instagram:t(200),site:t(250)},opcional:true}};
 export const operacoes={

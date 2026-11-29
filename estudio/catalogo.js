@@ -1,4 +1,4 @@
-export const nichos=[{id:'celulares',nome:'Assistência técnica'},{id:'odontologia',nome:'Odontologia'},{id:'automotivo',nome:'Estética automotiva'}];
+export const nichos=[{id:'celulares',nome:'Assistência técnica'},{id:'odontologia',nome:'Odontologia'},{id:'automotivo',nome:'Estética automotiva'},{id:'floricultura',nome:'Floricultura'}];
 export const catalogo=[
  {id:'precision',nome:'Precision Cell',nicho:'celulares',estilo:'Precisão suíça',descricao:'Branco, azul intenso e diagonais arquitetônicas. Informação direta, serviços bem definidos e um smartphone geométrico.',cores:['#143df5','#091943','#f3f5fb'],titulo:'Conserto de celulares com confiança e precisão.',destaque:'precisão.',slogan:'ASSISTÊNCIA TÉCNICA DE CELULARES',cta:'Solicitar diagnóstico'},
  {id:'oficina',nome:'Oficina Mobile',nicho:'celulares',estilo:'Industrial contemporâneo',descricao:'Grafite, petróleo e cobre. Painéis técnicos, mecanismos vetoriais e uma oficina com identidade.',cores:['#087f77','#102123','#d5a06b'],titulo:'Seu celular em boas mãos.',destaque:'boas mãos.',slogan:'REPARO COM TÉCNICA E ATENÇÃO',cta:'Pedir um orçamento'},

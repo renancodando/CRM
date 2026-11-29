@@ -41,7 +41,7 @@ export function qualificar(estado,empresa){
  add('responsavel','Responsável identificado',empresa.contatoDireto==='sim'?1:empresa.contato?.6:empresa.contatoDireto==='nao'?.15:null,empresa.contatoDireto==='sim'?'Contato direto confirmado.':empresa.contato?'Nome informado, sem confirmação de poder de decisão.':'Responsável não identificado.',empresa.contatoDireto!=='desconhecido');
  const resp=ev.filter(e=>e.tipo==='resposta'),msg=ev.filter(e=>e.tipo==='mensagem-enviada'),ref=ev.some(e=>e.tipo==='perda');
  add('historico','Histórico comigo',ref?0:resp.length?.9:msg.length?.45:null,ref?'Houve recusa/perda registrada.':resp.length?'Já respondeu antes.':msg.length?'Contatada, sem resposta.':'Sem histórico.',msg.length>0||resp.length>0);
- add('adequacao','Adequação ao meu produto',['celulares','odontologia','automotivo'].includes(empresa.nicho)?1:empresa.nicho?.5:null,empresa.nicho?'Nicho: '+empresa.nicho:'Nicho não definido.',!!empresa.nicho);
+ add('adequacao','Adequação ao meu produto',['celulares','odontologia','automotivo','floricultura'].includes(empresa.nicho)?1:empresa.nicho?.5:null,empresa.nicho?'Nicho: '+empresa.nicho:'Nicho não definido.',!!empresa.nicho);
  add('demanda','Evidência de demanda',pr.demanda==='sim'?1:pr.demanda==='nao'?.1:null,pr.demanda?'Demanda: '+pr.demanda:'Sem evidência de demanda registrada.',!!pr.demanda);
  const conhecidos=f.filter(x=>x.valor!=null&&x.verificado!==false||x.valor!=null),pesoConhecido=conhecidos.reduce((s,x)=>s+x.peso,0),total=pesoMax(P);
  const nota=pesoConhecido?conhecidos.reduce((s,x)=>s+x.peso*x.valor,0)/pesoConhecido:null,confianca=total?pesoConhecido/total:0;
