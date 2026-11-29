@@ -54,7 +54,7 @@ export function calcularAtividadeProspeccao(estado,agora=new Date()){
  const respondidas=new Set();
  for(const e of eventos){if(e.tipo!=='resposta'||!primeiroEnvio.has(e.empresaId))continue;const d=dataValida(e.quando);if(d&&d>=primeiroEnvio.get(e.empresaId)&&d<=agora)respondidas.add(e.empresaId);}
  const recentes=eventos.filter(e=>TIPOS_ATIVIDADE[e.tipo]&&dataValida(e.quando)&&dataValida(e.quando)<=agora).sort((a,b)=>new Date(b.quando)-new Date(a.quando)).slice(0,3);
- const contagens=ETAPAS.map(([id,nome,desenho])=>({id,nome,desenho,quantidade:(estado.empresas||[]).filter(e=>e.etapa===id).length}));
+ const contagens=ETAPAS.map(([id,nome,desenho])=>({id,nome,desenho,quantidade:(estado.empresas||[]).filter(e=>e.etapa===id&&(!['demonstracao','negociacao','proposta'].includes(id)||e.situacao==='ativa')).length}));
  return {
   hoje:contar(validas,hoje,amanha),
   ontem:contar(validas,avancarDias(hoje,-1),hoje),
@@ -86,7 +86,7 @@ const DESENHOS_MOV={
  'proposta-enviada':['Proposta enviada','documento'],
  'proposta-aceita':['Proposta aceita','verificado'],
  'venda':['Venda registrada','trofeu'],
- 'negociacao':['Negociação em andamento','acordo']
+ 'negociacao':['Negociação registrada','acordo']
 };
 /* Ícones de traço no mesmo estilo da arte (laranja, linha fina). */
 const ICONES_PV={
@@ -122,7 +122,7 @@ export function calcularPainelOrbita(estado,agora=new Date()){
   negociacoes:par(negEv,true),
   vendas:par(vendaEv,true)
  };
- const conta=ids=>empresas.filter(e=>ids.includes(e.etapa)).length;
+ const conta=ids=>empresas.filter(e=>ids.includes(e.etapa)&&(!['demonstracao','negociacao','proposta'].includes(e.etapa)||e.situacao==='ativa')).length;
  const fluxo=[
   ['Encontradas','encontrada',conta(['encontrada'])],
   ['Verificadas','verificada',conta(['verificada'])],
@@ -134,7 +134,7 @@ export function calcularPainelOrbita(estado,agora=new Date()){
  const movimentos=eventos.filter(e=>DESENHOS_MOV[e.tipo]||negEv(e)).sort((a,b)=>new Date(b.quando)-new Date(a.quando)).slice(0,4).map(e=>({...e,chave:negEv(e)?'negociacao':e.tipo}));
  const peso={fechada:5,proposta:4,negociacao:4,demonstracao:3,respondeu:3,mensagem:2,verificada:1,encontrada:0};
  const ultimo=new Map();for(const e of eventos){const q=String(e.quando);if(!ultimo.has(e.empresaId)||q>ultimo.get(e.empresaId))ultimo.set(e.empresaId,q);}
- const pinos=empresas.filter(e=>e.situacao!=='nao-contatar').slice().sort((a,b)=>(peso[b.etapa]??0)-(peso[a.etapa]??0)||String(ultimo.get(b.id)||'').localeCompare(String(ultimo.get(a.id)||''))).slice(0,9)
+ const pinos=empresas.filter(e=>e.situacao==='ativa').slice().sort((a,b)=>(peso[b.etapa]??0)-(peso[a.etapa]??0)||String(ultimo.get(b.id)||'').localeCompare(String(ultimo.get(a.id)||''))).slice(0,9)
   .map(e=>({id:e.id,nome:e.nome,etapa:e.etapa,quente:['negociacao','proposta','fechada'].includes(e.etapa)}));
  return {
   ...base,
@@ -159,7 +159,7 @@ const relativo=(quando,agora=Date.now())=>{
 
 /* Posições dos pinos sobre a ilha (pixels da arte). */
 export const PINOS=[[553,346],[645,355],[718,325],[1015,340],[1117,361],[1200,355],[610,449],[1050,437],[455,374]];
-const ROTULOS_KPI=[['enviadas','Mensagens enviadas','aviao',{acao:'mensagens'}],['respostas','Respostas recebidas','mensagem',{acao:'conversao'}],['negociacoes','Negociações','acordo',{etapa:'negociacao'}],['vendas','Vendas fechadas','trofeu',{etapa:'fechada'}]];
+const ROTULOS_KPI=[['enviadas','Mensagens enviadas','aviao',{acao:'mensagens'}],['respostas','Respostas recebidas','mensagem',{acao:'conversao'}],['negociacoes','Negociações no mês','acordo',{etapa:'negociacao'}],['vendas','Vendas fechadas','trofeu',{etapa:'fechada'}]];
 const LINHAS_KPI=[[275,296],[351,372],[428,450],[505,528]];
 const ANEIS=[[1337,1451,234.5,15,16.5],[1340,1451,288.5,15,16.5],[1349,1445,341,14.8,16],[1357,1444,393,14,16],[1361,1452,443,11,16],[1371,1433,493,14.3,15.5]];
 const ANEIS_CAIXA=[[1262,210,268,36],[1270,262,252,40],[1282,315,228,40],[1294,368,206,40],[1308,420,176,40],[1322,472,148,40]];
